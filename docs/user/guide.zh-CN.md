@@ -7,7 +7,7 @@
 ## 功能
 
 - **两种侧栏**：`cmd-shift-l` 切换 Inbox（注意力）和 Lists（space），`cmd-]`／`cmd-[` 都可逐个走。Settle、Snooze 藏 agent 属于 Inbox，Lists 关闭后回之前的标签。
-  - Spaces：只在不寻常时显示仓库、分支和领先/落后；worktree 折叠在所属仓库下，checkout 开没开都一样；机器多于一台时按机器分组，`ctrl-1…9` 和切换下一个 space 的键按看到的顺序走。
+  - Spaces：只在不寻常时显示仓库、分支和领先/落后；worktree 折叠在所属仓库下，checkout 开没开都一样；机器多于一台时按机器分组，`ctrl-alt-shift-1…9` 和切换下一个 space 的键按看到的顺序走。
   - Agents：按 space 或按优先级分组，可置顶，子 agent 缩进在父级下。
   - Inbox：T3 式 Settle。需要你的 agent 以卡片留在上方，等你处理的排最前。结束的 agent 可以收进 **Settled**，有新工作时自动回来。工作中的 agent 折叠进 Working。Snooze 把不需要你的 agent 藏到你选的时间。要结束已 Settle 的 agent 进程，用 **Clean up**。
 - **各处同一个名字**：Inbox 卡片、agents 列表、标签和窗格标题用同一条规则给终端取名：你给窗格起的名字（Rename pane）最优先；其次 Pi 在跑时用 Pi 会话名；顶层 agent 独占标签时，你命名过的标签优先于有意义的终端标题；多个顶层 agent 共用标签时，有意义的终端标题优先，各自显示自己的标题，没有会话名或标题的同伴（例如无会话名的 Pi）仍保留标签名；最后是程序名。子 agent 不继承标签名；Pi 退出后在原处启动的 lazygit 显示为 lazygit，不沿用旧会话名。
@@ -75,7 +75,8 @@ Insert 拒绝包含控制字符的路径；可改用 Copy path。
 | Files 或 Review 里 `cmd-w`、`ctrl-alt-shift-x` | `t3-files.close`、`review.close` | 关闭活动面板标签，不关终端 |
 | Files 或 Review 里 `cmd-t` | `t3-chrome.surface-menu` | 在 + 下打开菜单，F／R 添加 Files／Review |
 | 终端焦点内 `cmd-t`、`ctrl-alt-c` | `t3-tabs.new` | 新建终端标签 |
-| `ctrl-1…9`、`ctrl-alt-shift-1…9` | `t3-tabs.space:<n>` | 第 n 个 space，不算 Home |
+| `ctrl-alt-shift-1…9` | `t3-tabs.space:<n>` | 第 n 个 space，不算 Home |
+| `ctrl-1…9` | `t3-tabs.agent:<n>` | 按选中侧栏的行顺序走到第 n 个 agent，与 `cmd-]`／`cmd-[` 的走法相同 |
 | `cmd-alt-]` / `cmd-alt-[`、`ctrl-alt-shift-]` / `ctrl-alt-shift-[` | `t3-tabs.space-next` / `t3-tabs.space-prev` | 下一个或上一个 space，跳过 Home |
 | `cmd-1…9`、`ctrl-alt-1…9` | `t3-tabs.tab:<n>` | 标签栏显示的第 n 个标签 |
 | `cmd-shift-]` / `cmd-shift-[`、`ctrl-tab` / `ctrl-shift-tab`、`ctrl-alt-]` / `ctrl-alt-[` | `t3-tabs.tab-next` / `t3-tabs.tab-prev` | 标签栏显示的下一个或上一个标签 |

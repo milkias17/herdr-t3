@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · 中文
 
+## 2026-12-19
+
+- `ctrl-1…9` 现在按选中侧栏的行顺序走到第 n 个 agent（`t3-tabs.agent:<n>`，和上一个／下一个 agent 的走法相同）。space 编号留在 `ctrl-alt-shift-1…9`；`cmd-1…9`／`ctrl-alt-1…9` 仍然按标签栏显示的标签取第 n 个。
+
 ## 2026-12-10
 
 - 应用放在 `web/` 或 `frontend/` 子目录里的 space，会显示这个应用的 favicon：来自它的 `public/` 目录、`web/index.html` 链接的图标，都没有时用 Flutter 的 `web/favicon.png`。

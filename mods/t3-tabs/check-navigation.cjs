@@ -989,6 +989,18 @@ async function check() {
     await say("tab-next");
     assert.deepEqual(taken(), [["tab.select", { id: "kid" }]]);
     f.slots.lists.active = "inbox";
+    // Numbered agents follow the selected sidebar's rows, as next and previous walk them.
+    f.state["t3-inbox.rows"] = { order: ["A", "K", "B"], view: "A" };
+    pick("mine", "A"); taken();
+    await say("agent:2");
+    assert.deepEqual(taken(), [["agent.focus", { terminal: "K" }]], "Inbox's second row");
+    await say("agent:4");
+    assert.deepEqual(taken(), [], "past the end, nothing");
+    f.slots.lists.active = "lists"; view.frame();
+    f.state["t3-agents.rows"] = { order: ["B", "A"], view: "A" };
+    await say("agent:1");
+    assert.deepEqual(taken(), [["agent.focus", { terminal: "B" }]], "Lists' first agent");
+    f.slots.lists.active = "inbox";
 
   }
 

@@ -7,7 +7,7 @@ Each part in more detail than the [README](../../README.md).
 ## Features
 
 - **Two sidebars**: `cmd-shift-l` switches Inbox (attention) and Lists (spaces). `cmd-]` / `cmd-[` walk either mode. Settle and Snooze hiding agents belong to Inbox; Lists closes back to the previous tab.
-  - Spaces: repo, branch and ahead/behind only when they're unusual; worktrees folded under their repo, checkout open or not; grouped by machine once there's more than one, and `ctrl-1…9` and the next-space keys follow the list as drawn.
+  - Spaces: repo, branch and ahead/behind only when they're unusual; worktrees folded under their repo, checkout open or not; grouped by machine once there's more than one, and `ctrl-alt-shift-1…9` and the next-space keys follow the list as drawn.
   - Agents: grouped by space or by priority, pins, sub-agents nested under their parent.
   - Inbox: T3-style Settle. Agents that need you stay up top as cards, with those waiting on you first. Put finished agents away in **Settled** and they'll come back on new work. Busy agents fold into Working. Snooze hides an agent that doesn't need you until a time you pick. Use **Clean up** to end settled agents' processes.
 - **One name everywhere**: Inbox cards, the agents list, tabs and pane headers name a terminal the same way: a name you gave its pane (Rename pane), then its Pi session while Pi runs in it, then a tab you named when it is the tab's only top-level agent, then a telling terminal title, else the program. When two or more top-level agents share a named tab, agents with telling titles show their own titles while unnamed peers (such as Pi without a session) keep the tab name. Sub-agents never inherit a tab name. Lazygit started where Pi was reads as lazygit, not the old session.
@@ -75,7 +75,8 @@ The layout's bindings live in the `layout:herdr-t3` section of `keys.json` and a
 | `cmd-w`, `ctrl-alt-shift-x` in Files or Review | `t3-files.close`, `review.close` | Close the active panel tab, not the terminal |
 | `cmd-t` in Files or Review | `t3-chrome.surface-menu` | Open + under it; F / R add Files / Review |
 | `cmd-t`, `ctrl-alt-c` with terminal focus | `t3-tabs.new` | New terminal tab |
-| `ctrl-1…9`, `ctrl-alt-shift-1…9` | `t3-tabs.space:<n>` | Your nth space, not counting Home |
+| `ctrl-alt-shift-1…9` | `t3-tabs.space:<n>` | Your nth space, not counting Home |
+| `ctrl-1…9` | `t3-tabs.agent:<n>` | The nth agent in the selected sidebar's row order, as `cmd-]` / `cmd-[` walk |
 | `cmd-alt-]` / `cmd-alt-[`, `ctrl-alt-shift-]` / `ctrl-alt-shift-[` | `t3-tabs.space-next` / `t3-tabs.space-prev` | The next or previous space, going around Home |
 | `cmd-1…9`, `ctrl-alt-1…9` | `t3-tabs.tab:<n>` | The nth tab the bar shows |
 | `cmd-shift-]` / `cmd-shift-[`, `ctrl-tab` / `ctrl-shift-tab`, `ctrl-alt-]` / `ctrl-alt-[` | `t3-tabs.tab-next` / `t3-tabs.tab-prev` | The next or previous tab the bar shows |

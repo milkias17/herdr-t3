@@ -58,6 +58,8 @@
 | `cmd-shift-b` | 切换详情 |
 | `cmd-shift-s` | Settle 当前查看的 agent 并回到 Home，已 Settle 的则取回 |
 | `cmd-]` / `cmd-[` | 按侧栏的顺序到下一个或上一个 agent |
+| `cmd-1…9`／`ctrl-alt-1…9` | 跳到标签栏显示的第 n 个标签 |
+| `ctrl-1…9` | 按侧栏顺序跳到第 n 个 agent |
 | `cmd-p` | 跳到任一窗格 |
 | `cmd-shift-r`／`ctrl-alt-r` | 打开 Clean up |
 | `cmd-shift-h` | 回到 Home |

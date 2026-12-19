@@ -3,7 +3,7 @@ import { namer, programOf, isSubAgent } from "./name.js";
 import { descendants, ownStatus, stillSettled, subAgents, terminalByAddress, treeStatus } from "./tree.js";
 import { focusAgent, focusPane } from "./zoom.js";
 import { sidebarParts } from "./sidebar.js";
-import { agentStep } from "./agent-step.js";
+import { agentStep, agentAt } from "./agent-step.js";
 import { newTab, placeOf } from "./project.js";
 import { rememberProjects } from "./projects.js";
 import { t3Options } from "./layout-options.js";
@@ -107,10 +107,12 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     if (mod && tabs.some(c => c.id === shell)) run("tab.close", { id: shell, confirmed: true });
   }
   // The selected sidebar's rows, shown or hidden, stopping at either end.
-  function step(command) {
-    const to = agentStep(layout(), shared, spaces(), command === "next" ? 1 : -1);
+  function pick(to) {
     if (to?.startsWith("pane:")) focusPane(to.slice(5));
     else if (to) focusAgent(to);
+  }
+  function step(command) {
+    pick(agentStep(layout(), shared, spaces(), command === "next" ? 1 : -1));
   }
   // A space by the keys. Out of view Herdr may have moved its active tab to a closed one's neighbour, and being shown costs an
   // agent its unread done: return to the tab last shown there. tab.select brings the space along, so its active tab never shows.
@@ -384,8 +386,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
     if (t3Options().afterAway !== "next") return false;
     const { order = [], cards = 0 } = shared(KEY.inboxRows) ?? {}, list = order.slice(0, cards), i = list.indexOf(from);
     const to = i < 0 ? null : [...list.slice(i + 1), ...list.slice(0, i)][0];
-    if (to?.startsWith("pane:")) focusPane(to.slice(5));
-    else if (to) focusAgent(to);
+    pick(to);
     return Boolean(to);
   }
 
@@ -705,6 +706,7 @@ export function navigation(beforeAsk = (_cx) => {}, core = { checking: () => che
       }
       else if (command === "home") await goHome(cx);
       else if (command === "next" || command === "prev") step(command);
+      else if (command.startsWith("agent:")) pick(agentAt(layout(), shared, Number(command.slice("agent:".length))));
       // New work doesn't start in Home, and with no space open there is none to start it in: New picks its space.
       // `new:<space>` names the space (New's pick, a menu's New tab); bare, the one in view.
       else if (command === "new" || command.startsWith("new:")) {

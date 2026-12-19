@@ -2,6 +2,10 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-12-19
+
+- `ctrl-1…9` now goes to the nth agent in the selected sidebar's row order (`t3-tabs.agent:<n>`, the order next and previous walk). Space numbers stay on `ctrl-alt-shift-1…9`; `cmd-1…9` / `ctrl-alt-1…9` still pick the nth tab the bar shows.
+
 ## 2026-12-10
 
 - A space whose app sits in a `web/` or `frontend/` folder shows that app's favicon: from its `public/` folder, the icon `web/index.html` links, or else Flutter's `web/favicon.png`.

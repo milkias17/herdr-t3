@@ -58,6 +58,8 @@ Dragging, sweeping across rows, pins and the rest: [Everyday use](docs/user/guid
 | `cmd-shift-b` | Toggle Details |
 | `cmd-shift-s` | Settle the agent you're looking at and go Home, or bring it back |
 | `cmd-]` / `cmd-[` | Next or previous agent, in the sidebar's order |
+| `cmd-1…9` / `ctrl-alt-1…9` | Go to the nth tab the bar shows |
+| `ctrl-1…9` | Go to the nth agent, in the sidebar's order |
 | `cmd-p` | Go to any pane |
 | `cmd-shift-r` / `ctrl-alt-r` | Open Clean up |
 | `cmd-shift-h` | Go Home |

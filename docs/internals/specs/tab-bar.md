@@ -86,7 +86,8 @@ Shaped as T3 `chat/PanelLayoutControls.tsx`: 28×28 ghost `sm` buttons, 16px `sq
 ## Navigation keys
 
 - Agent next/previous (`cmd-]` / `cmd-[`) walks the selected mode's rows without wrapping, including mod cards, not pane-less sub-agents. From Home, next takes the first row and previous the last.
-- Tab next/previous wraps through the displayed tabs; `cmd-1…9` numbering follows them too.
+- Agent numbers (`t3-tabs.agent:<n>`) pick the nth row of that same order; past the end does nothing.
+- Tab next/previous wraps through the displayed tabs; `cmd-1…9` / `ctrl-alt-1…9` numbering follows them too.
 - The floating keys block can advance navigation with no strip present. The strip and the tab-number / tab-cycle commands advance from the current Herdr observation before using the same tab order, regardless of which block drew first. Repeating an unchanged observation does not repeat a zoom, end a Snooze twice, or record a temporary close neighbour as a visit.
 - Space keys follow sidebar order, folded worktrees included, skipping Home and synthetic checkout rows; space numbers stay stable.
 - When the layout knows the destination, prepare its work frame before selecting it (`fitRow`):
@@ -123,5 +124,5 @@ The floating `tabs-keys` copy handles these even with the sidebar hidden or the 
 - `t3-tabs.{panel,review,files,home,settings,new,next,prev,settle,undo,details,cleanup}`, `t3-tabs.new:<space>`
 - `t3-tabs.close-tab:<id>`, `t3-tabs.close-pane:<id>`, `t3-tabs.cleanup-now:<serial>`
 - `t3-tabs.pin:<address>`, `unpin:<address>`, `settle:<address>`, `wake:<address>`, `snooze:<address>:<wake-ms>`, `unread:<address>`. Settle and Wake of a background agent don't go Home; the viewed agent leaves as with the key. Mark unread (`unread:<address>`) is Inbox-only, requires `treeStatus === "idle"` and `turn > 0`, and acts in place without switching routes: it rolls `herdr.seen` back to `turn - 1` and clears `settled` (updating `t3-tabs.unsettled`) and `snoozed`.
-- `t3-tabs.space:<n>`, `space-next`, `space-prev`, `tab:<n>`, `tab-next`, `tab-prev`
+- `t3-tabs.space:<n>`, `space-next`, `space-prev`, `agent:<n>`, `tab:<n>`, `tab-next`, `tab-prev`
 - `t3-tabs` (`keys` block) also records live non-Home spaces into `t3.projects` ([storage](../storage.md)) outside `checking()`, and owns Clean up with its `stop-pane:<pane>` and `go-pane:<pane>` ([dialogs](dialogs.md#clean-up)).

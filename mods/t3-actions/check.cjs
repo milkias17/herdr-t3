@@ -724,6 +724,19 @@ delete state["t3-tabs.compact"];
   await new Promise(resolve => setImmediate(resolve));
   assert.deepEqual(ran, [["-Ra", "Zed"], ["--", "/captured"]]);
   assert.equal(state["t3.openTarget"], "Finder");
+  // On Linux the row is enabled with the platform's file manager and opens the folder through xdg-open.
+  {
+    env.window = () => ({ platform: "linux" });
+    const linux = load({ actions: "details", source, overlay: "d-linux" }), linuxRan = [];
+    linux.testScope.exec = async (cmd, args) => { linuxRan.push([cmd, [...args]]); return { code: 0, stdout: "", stderr: "" }; };
+    const view = linux.render(), main = find(view, "details-finder");
+    assert.equal(main.style.opacity, undefined, "Linux Open in is enabled");
+    assert.equal(main.style.accessibility_label, "Open in File Manager");
+    fire(main, "on_click", {}, cx);
+    await new Promise(resolve => setImmediate(resolve));
+    assert.ok(linuxRan.some(([cmd, args]) => cmd === "xdg-open" && args[0] === "/captured"), "Linux Open in opens the folder through xdg-open");
+    env.window = () => ({ platform: "macos" });
+  }
 
   // The machine row's Copy path copies and says no more, as Copy path in every other menu.
   {

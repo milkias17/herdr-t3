@@ -4,8 +4,8 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const src = ["store.js", "menus.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n")
-  .replace(/^import [^;]*;\r?\n/gm, "").replace(/^export (function|const) /gm, "$1 ") + "\nglobalThis.menu = { rowItems, mention, initMenu, closeMenu, choose };";
+const src = ["store.js", "open-in.js", "menus.js"].map((f) => fs.readFileSync(path.join(__dirname, f), "utf8")).join("\n")
+  .replace(/^import [^;]*;\r?\n/gm, "").replace(/^export (async function|function|const) /gm, "$1 ") + "\nglobalThis.menu = { rowItems, mention, initMenu, closeMenu, choose };";
 const calls = [], notices = [], jobs = []; let clipboard = "original";
 const watches = [], closed = [];
 let menuProps = { files: "row", overlay: "o1", source: { space: "s1", tab: "b1", root: "/r1" } };
@@ -22,7 +22,11 @@ const agent = { terminal: "t1" };
 assert.deepEqual(ids({ platform: "macos", agent, editors: ["Zed"] }), ["open", "reveal", "open-with", "copy-path", "mention"]);
 assert.deepEqual(ids({ platform: "macos" }), ["open", "reveal", "copy-path", "mention"], "no editors: no Open with");
 assert.deepEqual(ids({ platform: "macos", remote: true, editors: ["Zed"] }), ["copy-path", "mention"], "another machine's: nothing opens here");
-assert.deepEqual(ids({ platform: "linux" }), ["copy-path", "mention"]);
+assert.deepEqual(ids({ platform: "linux", editors: ["Zed"] }), ["open", "reveal", "open-with", "copy-path", "mention"], "local Linux rows open, reveal and pick editors");
+assert.deepEqual(ids({ platform: "windows" }), ["open", "reveal", "copy-path", "mention"], "local Windows rows open and reveal");
+assert.equal(context.menu.rowItems({ platform: "macos" }).find(it => it.id === "reveal").label, "Reveal in Finder");
+assert.equal(context.menu.rowItems({ platform: "linux" }).find(it => it.id === "reveal").label, "Reveal in File Manager");
+assert.equal(context.menu.rowItems({ platform: "windows" }).find(it => it.id === "reveal").label, "Reveal in File Explorer");
 assert.equal(context.menu.rowItems({}).at(-1).disabled, true, "no terminal in the tab: Insert is off");
 
 // A menu acts only while the space and tab it opened on show: it closes itself when they don't, and its watch ends with it.

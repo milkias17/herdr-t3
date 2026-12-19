@@ -122,7 +122,7 @@ Only a missing file returns `null`; an empty file returns `""`. Binary and inval
 ## Tree menu
 
 - A native popup at the pointer, 220 wide, 4 top and bottom, rows from t3-tokens「菜单行」.
-- Local: Open, Reveal (`open -R`), Open with (default app where supported); relative Copy path; Insert into the tab's last active terminal (disabled when there is none). Remote spaces get no local-app rows.
+- Local: Open, Reveal (`open -R` on macOS, `xdg-open` on the containing folder on Linux, `explorer /select,` on Windows), Open with (default app where supported; editors discovered on macOS and Linux); relative Copy path; Insert into the tab's last active terminal (disabled when there is none). Remote spaces get no local-app rows.
 - Arrows, Escape and typeahead work. `cmd-w` closes the menu before the tab.
 - Insert: save the text clipboard, write the path, `pane.focus` the terminal, `terminal.paste`, then restore the clipboard 150ms later (paste reads the clipboard late; restoring at once pastes the old text). Never presses Enter, never overwrites an image clipboard or something copied meanwhile. Paths with control characters are refused; Copy path still works.
 - Files and Review share `shared/menus.js`, copied to each mod with its dependencies; each opens its own popup, so standalone Review needs no Files mod. Right-click does not select, toggle a folder or mark reviewed. The menu owner keeps the shared row's context highlight. Review's deleted files offer only relative Copy path; subgroup rows have no menu.

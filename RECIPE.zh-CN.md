@@ -54,7 +54,7 @@ Herdr 原生 zoom 中的标签变为虚线分段组，每 pane 一段。标签�
 
 ### 详情
 
-详情（`cmd-shift-b`）是按钮下方的原生 popup，宽 280、最高 420、圆角 16。内容是 locked 的电脑名（folder 路径作提示）；Open in，选 Finder 或已装 T3 编辑器的 split 行；全局 Actions；Review 行，行尾写现存 Review 标签正显示的范围，箭头打开 Review 的范围菜单。卡片右键选择显示哪些行。可用键盘操作：用键盘打开时第一个控件带焦点环；↑／↓ 换行（不含电脑名行），←／→ 换 split 的两半，Escape 关闭并回到终端。规格：[details](docs/internals/specs/details.md)。
+详情（`cmd-shift-b`）是按钮下方的原生 popup，宽 280、最高 420、圆角 16。内容是 locked 的电脑名（folder 路径作提示）；Open in，选系统文件管理器（Finder、Linux 默认文件管理器或 File Explorer）或已装 T3 编辑器的 split 行；全局 Actions；Review 行，行尾写现存 Review 标签正显示的范围，箭头打开 Review 的范围菜单。卡片右键选择显示哪些行。可用键盘操作：用键盘打开时第一个控件带焦点环；↑／↓ 换行（不含电脑名行），←／→ 换 split 的两半，Escape 关闭并回到终端。规格：[details](docs/internals/specs/details.md)。
 
 ### 窗格与子 agent
 
@@ -261,7 +261,7 @@ sidebar、work、panel 列内部 `resizable:false`，外分隔线仍可拖。`sp
 
 mod 用 `spaces/panes/agents/terminals/focused/layout/settings/window/keys`、`run`、`openOverlay/closeOverlay`、`nextCommand`、`shared/setShared`、`exec`、`readTextFile/writeTextFile`、kit 视图、输入框、`Editor` 和计时器，远程机器带 `on`；可用性以 `herdr-app check` 生成的声明为准。调用的命令包括 `agent.focus`、`pane.focus`、`terminal.peek`、`terminal.paste`、`terminal.open`、`space.new`、`space.move`、原生分屏／zoom／关闭、`terminal.park`、`layout.select/show/hide/resize` 和 `app.update`。
 
-运行的程序：`hc`（`label`、`get`、`machine ls/rm/add`）；只读 `git`，带 `--no-optional-locks -c core.fsmonitor=false`；`sh`、`find`、`awk`、`base64`；`open`／`xdg-open`／`explorer`；壁纸另用 `osascript`／`zenity` 和 `sips`／ImageMagick；Review 用 `jin.review`。各界面的 spec 列出自己用的。
+运行的程序：`hc`（`label`、`get`、`machine ls/rm/add`）；只读 `git`，带 `--no-optional-locks -c core.fsmonitor=false`；`sh`、`find`、`awk`、`base64`；`open`／`xdg-open`／`explorer`（Linux 上还有已装编辑器的 CLI）；壁纸另用 `osascript`／`zenity` 和 `sips`／ImageMagick；Review 用 `jin.review`。各界面的 spec 列出自己用的。
 
 终端事实写标签（`settled`、`snoozed`），跨 mod 的事实用共享状态，偏好用布局选项，各副本自己的界面状态用 `localStorage`，导航和草稿只在内存。所有键、文件和写入规则以 [storage](docs/internals/storage.md) 为唯一出处；用它说的 `shared/` 模块（store、labels、pins、layout options）。其他 mod 和脚本可调用的命令见 [tab-bar](docs/internals/specs/tab-bar.md#t3-tabs-commands)、[files](docs/internals/specs/files.md#commands) 和 [review](docs/internals/specs/review.md)。
 

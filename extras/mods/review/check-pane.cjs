@@ -276,8 +276,9 @@ const env = {
   tip: (_view, _t, _id, _label, el) => el,
   // Paths build into nothing here; painting one is an element like any other.
   PathBuilder: (() => { const chain = new Proxy({}, { get: () => () => chain }); return { stroke: () => chain, fill: () => chain }; })(),
-  window: { paint_path: () => element() }, appWindow: () => ({ platform: "macos", active: windowActive }),
-  // LaunchServices probes are not link navigation; shared/check-open-in.cjs checks those separately.
+  window: Object.assign(() => ({ platform: "macos", active: windowActive }), { paint_path: () => element() }),
+  appWindow: () => ({ platform: "macos", active: windowActive }),
+  // Installed-app probes are not link navigation; shared/check-open-in.cjs checks those separately.
   exec: (...args) => { if (!(args[0] === "open" && args[1][0] === "-Ra")) browsed.push(args); return Promise.resolve({ code: 0 }); }, Input: { new: () => element() }, InputState: { new: (options) => options.placeholder === "Search" ? scopeField : options.placeholder === "Search refs" ? refField : field },
   v_virtual_list: (_id, count, sizes, _key, render) => { assert.equal(sizes.length, count); lists.push(() => render({ start: 0, end: count }).forEach(Boolean)); return element(); },
   VirtualListScrollHandle: { new: () => ({ scroll_to_item: (i) => calls.push(["scroll", i]) }) },

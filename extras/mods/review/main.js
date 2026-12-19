@@ -38,7 +38,7 @@ const KEEP = 3;
 export default class ReviewPanel extends View {
   init(_props, cx) {
     if (props()?.files) return initMenu(this, cx);
-    if (appWindow()?.platform === "macos") cx.spawn(async cx => { await installedTargets(); cx.notify(); });
+    cx.spawn(async cx => { await installedTargets(); cx.notify(); });
     // Each space's review, by space id, for this run; what each shows is kept in review.shown.
     this.panel = this; this.bySpace = new Map();
     // The one popup open over the diff, if any: "settings", "status", "fold" or "scope".

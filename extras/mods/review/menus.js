@@ -9,7 +9,7 @@ import { menuKeys, scrollList, propsLit } from "./list.js";
 import { menuRow, menuRule, MENU_ROW } from "./menu-row.js";
 import { hoverRow, subLeft } from "./submenu.js";
 import { openPopup, openBeside, closeSub, subGone, closeChain, closeTops, menuClosed } from "./popup-menu.js";
-import { targetsMenu, awaitTargets, openTarget, targetIcon } from "./open-in.js";
+import { targetsMenu, awaitTargets, openTarget, targetIcon, defaultTarget, revealPath } from "./open-in.js";
 import { pierreFileIcon } from "./pierre-icons.js";
 import { KEY, closedKey } from "./store.js";
 import { LIST, join, parseListing } from "./file-listing.js";
@@ -34,11 +34,11 @@ const sourceOkay = (s, check = null) => {
 /** A tree row's items: a remote one can't be opened or revealed here; `agent` is the tab's last active terminal. */
 /** @param {{ remote?: boolean, platform?: string, agent?: any, editors?: string[], deleted?: boolean }} o */
 export function rowItems({ remote = false, platform, agent = null, editors = [], deleted = false }) {
-  const mac = platform === "macos" && !remote;
+  const local = !remote;
   return [
-    mac && { id: "open", label: "Open", icon: "external-link" },
-    mac && { id: "reveal", label: "Reveal in Finder", icon: "folder-open" },
-    mac && editors.length > 0 && { id: "open-with", label: "Open with", icon: "external-link", sub: "editors" },
+    local && { id: "open", label: "Open", icon: "external-link" },
+    local && { id: "reveal", label: `Reveal in ${defaultTarget(platform)}`, icon: "folder-open" },
+    local && editors.length > 0 && { id: "open-with", label: "Open with", icon: "external-link", sub: "editors" },
     { id: "copy-path", label: "Copy path", icon: "copy" },
     { id: "mention", label: "Insert into agent terminal", icon: "at-sign", disabled: !agent, hint: agent ? "" : "No active terminal in this tab" },
   ].filter(it => it && (!deleted || it.id === "copy-path"));
@@ -70,8 +70,8 @@ export function mention(path, address, cx) {
 
 /** Opens `rel` in app `name`, here only, once more checking the menu's space still shows; the app that opened is the next default. */
 export function launch(source, rel, name, check = null) {
-  if (source.on || window()?.platform !== "macos") return;
-  openTarget(name, join(source.root, rel), () => sourceOkay(source, check)).then(actual => { if (actual) setShared(KEY.openTarget, actual); })
+  if (source.on) return;
+  openTarget(name ?? defaultTarget(), join(source.root, rel), () => sourceOkay(source, check)).then(actual => { if (actual) setShared(KEY.openTarget, actual); })
     .catch(e => notify({ title: "Couldn't open this file", body: String(e), level: "error" }));
 }
 
@@ -133,8 +133,8 @@ function items(view) {
   const p = props(), t = theme(), s = p.source, ICONS = menuIcons();
   if (p.files === "editors") return p.editors.map(name => ({ id: `editor:${name}`, label: name, glyph: targetIcon(ICONS, name, t), run: () => launch(s, p.path, name, view.check) }));
   if (p.files === "row") return rowItems({ remote: Boolean(s.on), platform: window()?.platform, agent: p.agent, editors: p.editors, deleted: p.deleted }).map(it => ({ ...it, run: (cx) => {
-    if (it.id === "open") launch(s, p.path, shared(KEY.openTarget) ?? "Finder", view.check);
-    else if (it.id === "reveal") exec("open", ["-R", "--", join(s.root, p.path)]).then(r => { if (r.code !== 0) throw new Error(r.stderr); }).catch(e => notify({ title: "Couldn't reveal in Finder", body: String(e), level: "error" }));
+    if (it.id === "open") launch(s, p.path, shared(KEY.openTarget) ?? defaultTarget(), view.check);
+    else if (it.id === "reveal") revealPath(join(s.root, p.path), () => sourceOkay(s, view.check)).catch(e => notify({ title: `Couldn't reveal in ${defaultTarget()}`, body: String(e), level: "error" }));
     else if (it.id === "copy-path") cx.write_to_clipboard(p.path);
     else if (it.id === "mention" && p.agent) mention(p.path, p.agent.terminal, cx);
   } }));

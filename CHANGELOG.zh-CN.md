@@ -2,6 +2,10 @@
 
 [English](CHANGELOG.md) · 中文
 
+## 2026-12-18
+
+- **Open in** 以及 Files 树菜单里的 Open、Reveal、Open with 不再只支持 macOS，Linux 和 Windows 也能用。Linux 的默认目标是 **File Manager**，通过 `xdg-open` 打开（Reveal 打开所在文件夹）；编辑器从 `PATH` 中查找并用其 CLI 启动。Windows 用 **File Explorer**（Reveal 用 `/select,`），只列出它。可用目标和界面文案随平台变化。
+
 ## 2026-12-10
 
 - 应用放在 `web/` 或 `frontend/` 子目录里的 space，会显示这个应用的 favicon：来自它的 `public/` 目录、`web/index.html` 链接的图标，都没有时用 Flutter 的 `web/favicon.png`。

@@ -2,6 +2,10 @@
 
 English · [中文](CHANGELOG.zh-CN.md)
 
+## 2026-12-18
+
+- **Open in** and the Files tree menu's Open, Reveal and Open with now work on Linux and Windows too, not only macOS. On Linux the default target is **File Manager** and opens through `xdg-open` (Reveal opens the containing folder); editors are found in `PATH` and launched by their CLI. Windows uses **File Explorer** (`/select,` to reveal) and lists only it. Installed targets and labels follow the platform.
+
 ## 2026-12-10
 
 - A space whose app sits in a `web/` or `frontend/` folder shows that app's favicon: from its `public/` folder, the icon `web/index.html` links, or else Flutter's `web/favicon.png`.

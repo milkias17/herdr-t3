@@ -23,7 +23,7 @@ const space = (id, folder, active = false, machine = null) => ({ id, folder, mac
 
 // The page, started in a fake `herdr`: the panel on `page` with Review installed too, every folder holding a.js (changed) and
 // b.js. Each folder is in Git but `/n…`. `w` is the world: what ran, what's watched, the editors made, reads held back.
-function makePage({ page = "files", spaces = [space("s1", "/r", true)], panes = [], home = "/Users/test", listing = null, appDir = null, clock = Date } = {}) {
+function makePage({ page = "files", spaces = [space("s1", "/r", true)], panes = [], home = "/Users/test", listing = null, appDir = null, clock = Date, platform = "macos" } = {}) {
   const w = { spaces, panes, home, paneReads: 0, windowActive: true, ran: [], read: [], watchers: [], made: [], hold: null, held: [], stall: null, stalled: [], files: ["a.js", "b.js"], notified: 0,
     props: null, overlays: [], closed: [], commands: [], focusCalls: 0, hostReads: 0,
     theme: { foreground: "#ffffff", dim: "#888888", accent: "#0000ff", border: "#444444", input: "#555555", background: "#111111" }, fontFamily: "mono" };
@@ -74,7 +74,7 @@ function makePage({ page = "files", spaces = [space("s1", "/r", true)], panes = 
       set_value(x) { assert.ok(!w.drawing, "InputState.set_value must run outside the draw"); v = x; }, focus() { events.focus?.({}, cx); } }; } },
     EditorState: { new: (o) => { const e = { wrap: o.soft_wrap, text: o.value, language: o.language, font_family: o.font_family, syntax: o.syntax, released: false, release() { this.released = true; return true; } }; w.made.push(e); return e; } },
     spaces: () => { w.hostReads++; return w.spaces; }, agents: () => [], focused: () => null, panes: () => { w.paneReads++; return w.panes; }, home: () => w.home, layout: () => { w.hostReads++; return layout; },
-    theme: () => w.theme, settings: () => ({ zoom: 1, font_family: w.fontFamily }), window: () => ({ active: w.windowActive, platform: "macos" }), appHome: () => appDir ?? "/tmp/none",
+    theme: () => w.theme, settings: () => ({ zoom: 1, font_family: w.fontFamily }), window: () => ({ active: w.windowActive, platform }), appHome: () => appDir ?? "/tmp/none",
     shared: (k) => shared[k], setShared: (k, v) => { assert.ok(!w.drawing, "setShared must run outside the draw"); wrote.push(k); shared[k] = v; },
     run(c) { w.commands.push(c); }, notify() {}, exec, keys: () => [],
     props: () => w.props, openOverlay: (o) => { w.overlays.push(o); return `o${w.overlays.length}`; }, closeOverlay: (id) => { w.closed.push(id); },
@@ -355,6 +355,22 @@ async function menus() {
   keys(row, "down"); keys(row, "down"); keys(row, "down"); keys(row, "right");
   assert.deepEqual(plain([w.overlays.at(-1).props.files, w.overlays.at(-1).props.editors]), ["editors", ["Zed"]]);
   w.props = null;
+}
+
+// Linux gets the Open in control enabled for local spaces and opens with the default file manager.
+async function platformOpenIn() {
+  const { view, cx, w, settle, send, fire, ctx } = makePage({ platform: "linux" });
+  w.spaces = [{ ...space("s1", "/r", true), tabs: [{ id: "s1-tab", active: true }] }];
+  Object.assign(ctx.window, { mouse_position: () => ({ x: 10, y: 10 }), viewport_size: () => ({ width: 1200, height: 800 }) });
+  view.render(cx); await settle();
+  send("open:a.js"); await settle(); await fire(0);
+  const root = view.render(cx);
+  const main = find(root, "t3-files-open-in");
+  assert.deepEqual(plain(main.style.accessibility_label), ["Open in File Manager"], "Linux defaults Open in to the platform file manager");
+  assert.equal(find(root, "t3-files-open-group").style.opacity, undefined, "local Linux Open in is enabled");
+  assert.ok(main.handlers.on_click, "Linux Open in can be pressed");
+  main.handlers.on_click({}, cx); await settle();
+  assert.ok(w.ran.some(r => r.line === "xdg-open /r/a.js"), "Linux Open in opens the file through xdg-open");
 }
 
 // Herdr colors a file on the UI thread, ~1.5 ms a KB, and a new editor starts at the top: a large file shows plain where its text
@@ -1466,6 +1482,7 @@ async function editorStyleRefresh() {
   await behindFirstRead();
   await idleTick();
   await menus();
+  await platformOpenIn();
   await liveRootFollowing();
   await narrowNavCollapse();
   await editorStyleRefresh();

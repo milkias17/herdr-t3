@@ -20,7 +20,7 @@
 - **Clean up**（`cmd-shift-r`／`ctrl-alt-r`，或侧栏底栏的垃圾桶图标）不离开 Inbox，回收用完的终端。**Settled**（当前标签之外已 Settle 的顶层 agent）和 **Idle shells**（停在提示符的空 shell）各自独立折叠，写明有几个、哪些 space 随之关闭，头部右端固定带分组 **Close**；展开可看到每条的程序或终端图标，点行跳过去，点右端固定 **Close**（或高亮后按 `ctrl-d`）当场关掉单条；两组都有时底部提供一键 **Close all**，仅有一组时为 **Close**。**Left behind**：所在 space 已经没有在工作的 agent、却还在运行的程序，例如项目做完后忘掉的 `bun dev`。每个是一张卡片，写明所在 space、进程和右端固定的 **Stop** 按钮：点卡片跳过去，点 **Stop**（或按 `ctrl-d`）当场停掉，不再二次确认。还有 agent 在工作的 space 里的程序，以及你正在的 space 里的程序，算在用，不会出现。数量随关闭实时更新，关闭前逐个复查。没有可清理的东西时，会弹出提示。关掉的 space 仍留在 New 里。要回到别的终端用 Go to：输入 space 名就会列出它的窗格。
 - **详情和 Actions**：square-menu 按钮或 `cmd-shift-b` 打开详情，一个不改终端尺寸的 popup。再点按钮或按 Escape 关闭；换 space、标签或终端时它会关掉并提示。
   - 第一行是所在的机器：悬停 folder 图标看目录，整行右键复制路径。
-  - **Open in**：主半边用 Finder 或上次选的已装 T3 编辑器（Cursor、Trae、Kiro、VS Code／Insiders／VSCodium、Zed、Antigravity 和 JetBrains）打开目录；箭头只选用哪个，和 Files 共用。选的编辑器卸载了就回到 Finder；远程 space 上说明为什么不可用。
+  - **Open in**：主半边用系统文件管理器（macOS 的 Finder、Linux 的 File Manager、Windows 的 File Explorer）或上次选的已装 T3 编辑器（Cursor、Trae、Kiro、VS Code／Insiders／VSCodium、Zed、Antigravity 和 JetBrains；Linux 从 `PATH` 查找它们的 CLI）打开目录；箭头只选用哪个，和 Files 共用。选的编辑器卸载了就回到系统文件管理器；远程 space 上说明为什么不可用。
   - **Actions**（全局）：没有时显示 Add action，有时显示上次运行的那个和其余的菜单，悬停才出 Edit。编辑时详情留在对话框后面。名字被截断时悬停显示全名。
   - **Review**：主半边显示 Review，行尾写 Review 正显示的范围。箭头列出各范围和数量（`3 commits`、`1 file`），给正显示的打勾；Commits 在旁边展开，可搜索。选中就让 Review 显示它。需要装 Review 扩展，且 space 在本机。
   - 键盘操作：用 `cmd-shift-b`（或在按钮上按 Enter）打开时，第一个控件带焦点环。↑／↓ 在行间移动，←／→ 在一行的两半间移动，Enter 按下；这样打开的菜单首行点亮，关掉后键盘回到它的箭头。Escape 关闭详情，回到终端。

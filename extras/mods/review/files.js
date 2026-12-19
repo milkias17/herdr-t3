@@ -8,7 +8,7 @@ import { groupFiles } from "./rows.js";
 import { categoryIcon, criticalMark } from "./groups.js";
 import { spaces, window as appWindow } from "herdr";
 import { terminalFor } from "./terminal-context.js";
-import { knownTargets } from "./open-in.js";
+import { knownTargets, defaultTarget } from "./open-in.js";
 import { openMenu, rowItems } from "./menus.js";
 import { join } from "./file-listing.js";
 import { closedKey } from "./store.js";
@@ -45,7 +45,7 @@ export function fileTree(view, t) {
     drag: deleted ? undefined : { path: join(view.root, row.dir ? row.top.slice(row.path.length - row.real.length) : row.path), on } })
     .on_mouse_down("right", (_e, cx) => {
       cx.stop_propagation();
-      const agent = terminalFor(view.space), editors = (knownTargets() ?? []).filter(name => name !== "Finder");
+      const agent = terminalFor(view.space), editors = (knownTargets() ?? []).filter(name => name !== defaultTarget());
       const count = rowItems({ remote: Boolean(on), platform: appWindow()?.platform, agent, editors, deleted }).length;
       openMenu("row", { height: 8 + count * MENU_ROW }, { menuMod: PANE,
         source: { space: view.space, tab: space?.tabs.find(tab => tab.active)?.id, root: view.root, on },
